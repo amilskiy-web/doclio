@@ -1,0 +1,461 @@
+/* This Source Code Form is subject to the terms of the Mozilla Public License, v. 2.0.
+If a copy of the MPL was not distributed with this file, You can obtain one at https://mozilla.org/MPL/2.0/. */
+.switchTheme {
+  border-radius: 50%;
+  padding: 8px;
+  color: #52627e;
+}
+.login > .switchTheme {
+  position: absolute;
+  top: 20px;
+  right: 24px;
+}
+.tree .line .branch {
+  padding: 8px 3px;
+  color: var(--muted);
+}
+.branch svg {
+  width: 14px;
+  height: 14px;
+}
+.tree .line .project {
+  padding: 6px 3px;
+}
+.branchFolder {
+  padding-left: 19px;
+}
+.folderTitle {
+  flex: 1;
+  min-width: 0;
+  padding-left: 5px;
+}
+.folderTitle span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.tree .project.active,
+.tree .folderTitle.active {
+  color: var(--blue);
+}
+.trail,
+.spaceHeading,
+.folderCards button,
+.spaceBar,
+.spaceBar label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.trail {
+  font-size: 13px;
+  color: var(--muted);
+  gap: 5px;
+  flex-wrap: wrap;
+  margin-bottom: 25px;
+}
+.trail button {
+  font-size: 13px;
+  padding: 4px 6px;
+  color: var(--muted);
+}
+.trail strong {
+  font-weight: 550;
+  overflow-wrap: anywhere;
+}
+.trail svg {
+  width: 15px;
+  height: 15px;
+}
+.spaceHeading {
+  gap: 13px;
+  margin-bottom: 32px;
+}
+.spaceHeading > i {
+  width: 54px;
+  height: 54px;
+  border-radius: 15px;
+}
+.spaceHeading > i svg {
+  width: 26px;
+  height: 26px;
+}
+.spaceHeading h1 {
+  margin: 0 0 4px;
+  font-size: 30px !important;
+  line-height: 1.15;
+}
+.spaceHeading > span {
+  flex: 1;
+}
+.spaceHeading button.outline {
+  font-size: 13px;
+  padding: 8px 12px;
+}
+.inside h2 {
+  font-size: 19px;
+  letter-spacing: -0.4px;
+}
+.folderCards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(230px, 100%), 1fr));
+  gap: 13px;
+}
+.folderCards button {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 17px 16px;
+  text-align: left;
+  gap: 13px;
+  white-space: normal;
+  box-shadow: 0 2px 4px #253e5905;
+}
+.folderCards button:hover {
+  background: #f5f8ff;
+  border-color: #a2bdfd;
+}
+.folderCards button > svg:first-child {
+  fill: #dce7ff;
+  color: #4777ef;
+  width: 19px;
+  height: 19px;
+  stroke-width: 1.5;
+}
+.folderCards span {
+  flex: 1;
+  font-weight: 610;
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+.folderCards small {
+  margin-top: 4px;
+  font-size: 12px;
+}
+.folderCards button > svg:last-child,
+.inside .record .location svg {
+  color: var(--muted);
+}
+.spaceBar {
+  margin: 32px 0 14px;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.spaceBar h2 {
+  margin: 0 auto 0 0;
+}
+.spaceBar label {
+  padding: 0 11px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  gap: 7px;
+  min-width: 0;
+}
+.spaceBar label:focus-within {
+  border-color: var(--blue);
+}
+.spaceBar label input:not([type="checkbox"]) {
+  padding: 9px 0;
+  font-size: 13px;
+  border: 0;
+  outline: none;
+  width: 190px;
+  flex: 1;
+  background: none;
+}
+.spaceBar svg {
+  width: 16px;
+  height: 16px;
+  color: var(--muted);
+}
+.spaceBar label button {
+  padding: 1px;
+}
+.spaceBar .orderBy {
+  font-size: 12px;
+}
+.inside .record time {
+  white-space: nowrap;
+}
+@media (max-width: 680px) {
+  .spaceHeading {
+    gap: 7px;
+  }
+  .spaceHeading h1 {
+    font-size: 22px !important;
+  }
+  .spaceHeading > i {
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+  }
+  .spaceHeading .outline span,
+  .orderBy span {
+    display: none;
+  }
+  .spaceHeading small {
+    font-size: 11px;
+  }
+  .spaceBar h2 {
+    width: 100%;
+  }
+  .spaceBar label {
+    flex: 1;
+  }
+  .inside .record .dirLabel {
+    grid-column: 1;
+    grid-row: 2;
+    font-size: 11px;
+    margin-left: 46px;
+  }
+  .shell .topbar .switchTheme {
+    padding: 5px;
+  }
+  .shell:has(.compose) .topbar :is([title="Скачать правку"],[title="Download changes"]) {
+    display: none;
+  }
+}
+@media (max-width: 360px) {
+  .shell .topbar .brandLink {
+    display: none;
+  }
+  .shell:has(.compose) .topbar .switchTheme {
+    display: none;
+  }
+}
+html[data-theme="dark"] {
+  color-scheme: dark;
+  background: #111721;
+}
+html[data-theme="dark"] body {
+  --blue: #90b1ff;
+  --line: #303b50;
+  --muted: #a2aec3;
+  --base: #111721;
+  --surface: #192130;
+  --field: #141c2a;
+  --raised: #202b3e;
+  --hover: #26354e;
+  --accent: #273f70;
+  --text: #e9effb;
+  --soft: #c3cfe3;
+  background: var(--base);
+  color: var(--text);
+}
+[data-theme="dark"] button {
+  color: var(--soft);
+}
+[data-theme="dark"] button:hover,
+[data-theme="dark"] .values label:hover {
+  background: var(--hover);
+}
+[data-theme="dark"] button.primary,
+[data-theme="dark"] .actions .outline {
+  background: #3764e3;
+  color: white;
+}
+[data-theme="dark"] button.primary:hover,
+[data-theme="dark"] .actions .outline:hover {
+  background: #4676ff;
+}
+[data-theme="dark"] button.active,
+[data-theme="dark"] .tree button.active,
+[data-theme="dark"] .finder .highlight,
+[data-theme="dark"] .compose .rowtools button:nth-of-type(-n + 2),
+[data-theme="dark"] .compose .toolbar > button:first-of-type {
+  background: var(--accent);
+  color: #c6dbff;
+}
+[data-theme="dark"] :is(input:not([type="checkbox"]), textarea, select, kbd) {
+  color: var(--text);
+  background: var(--field);
+  border-color: var(--line);
+}
+[data-theme="dark"] input::placeholder,
+[data-theme="dark"] textarea::placeholder {
+  color: #91a0b8;
+}
+[data-theme="dark"] .shell .topbar {
+  background: #151d2af7;
+  border-color: var(--line);
+}
+[data-theme="dark"] .shell aside {
+  background: #151d2b;
+}
+[data-theme="dark"] .rail {
+  background: #0a101b;
+}
+[data-theme="dark"] .rail button.selected {
+  background: #345ed7;
+}
+[data-theme="dark"] .shell .topbar .globalSearch,
+[data-theme="dark"] .shell .accountChip,
+[data-theme="dark"] .headline small,
+[data-theme="dark"] .record.labels,
+[data-theme="dark"] .compose .fields {
+  background: var(--raised);
+  border-color: var(--line);
+  color: var(--soft);
+}
+[data-theme="dark"] .topbar .globalSearch kbd,
+[data-theme="dark"] .navsearch kbd {
+  background: var(--field);
+  color: var(--muted);
+}
+[data-theme="dark"]
+  :is(
+    .logo,
+    .brandLink,
+    .sectionTitle h2,
+    .inside h2,
+    .tile .spaceName,
+    .record .entry,
+    .compose .title
+  ) {
+  color: var(--text);
+}
+[data-theme="dark"]
+  :is(
+    .caption,
+    .tree .page,
+    .tree .project,
+    .sectionTitle .sortDocs,
+    .compose .fields label,
+    .compose .rowtools button,
+    .record,
+    .tiptap,
+    .tile .spaceName small,
+    .tile .line button
+  ) {
+  color: var(--soft);
+}
+[data-theme="dark"] .folder > .page:before,
+[data-theme="dark"] .record,
+[data-theme="dark"] .tableWrapper,
+[data-theme="dark"] td,
+[data-theme="dark"] th,
+[data-theme="dark"] .sheet,
+[data-theme="dark"] .sheet .tableWrapper,
+[data-theme="dark"] .dialog,
+[data-theme="dark"] .popup,
+[data-theme="dark"] .toolbar,
+[data-theme="dark"] .login form {
+  border-color: var(--line);
+}
+[data-theme="dark"] .login {
+  background:
+    radial-gradient(ellipse at 15% 0%, #1b305c, transparent 59%), var(--base);
+}
+[data-theme="dark"]
+  :is(
+    .dialog,
+    .popup,
+    .login form,
+    .toolbar,
+    .library,
+    .folderCards button,
+    .sheet,
+    .reading .sheet.theatre
+  ) {
+  background: var(--surface);
+}
+[data-theme="dark"] .shelves .tile {
+  background: linear-gradient(
+    125deg,
+    var(--surface),
+    color-mix(in srgb, var(--ink) 22%, var(--surface))
+  );
+  border-color: color-mix(in srgb, var(--light) 25%, var(--surface));
+}
+[data-theme="dark"] .shelves .tile:hover {
+  border-color: var(--light);
+}
+[data-theme="dark"] .shelves .tile i {
+  background: color-mix(in srgb, var(--ink) 17%, var(--surface));
+  color: var(--light);
+}
+[data-theme="dark"] .tile .spaceName strong,
+[data-theme="dark"] .tile .spaceName:hover,
+[data-theme="dark"] .record .entry:hover,
+[data-theme="dark"] .tabs button:hover {
+  background: none;
+}
+[data-theme="dark"] .tile .line button:hover {
+  background: #ffffff18;
+}
+[data-theme="dark"] .record:not(.labels):hover,
+[data-theme="dark"] tr:hover td,
+[data-theme="dark"] .folderCards button:hover {
+  background: var(--hover);
+}
+[data-theme="dark"]
+  :is(
+    .color0,
+    .fileMark,
+    .meta i,
+    .accountChip i,
+    .profile i,
+    .author i,
+    .spaceHeading > i:not([class])
+  ) {
+  background: #24395d;
+  color: #a8c6ff;
+}
+[data-theme="dark"] .color1 {
+  background: #3c2f59;
+  color: #caafff;
+}
+[data-theme="dark"] :is(.color2, .fileMark.tabular, .sheetTools button.export) {
+  background: #163e38;
+  color: #86e5be;
+}
+[data-theme="dark"] .folderCards button > svg:first-child {
+  fill: #2e4676;
+  color: #8eb4ff;
+}
+[data-theme="dark"] :is(pre, code, th, .tiptap blockquote) {
+  background: var(--raised);
+  color: var(--text);
+}
+[data-theme="dark"] .tiptap a {
+  color: var(--blue);
+}
+[data-theme="dark"] .reading .sheet .pinned th,
+[data-theme="dark"] .writing .tableWrapper th {
+  box-shadow: 0 1px var(--line);
+}
+[data-theme="dark"]
+  .reading
+  .sheet
+  th:is(:hover, .filtered, [aria-sort="ascending"], [aria-sort="descending"]),
+[data-theme="dark"] .selectedCell {
+  background: var(--accent);
+  color: var(--text);
+}
+[data-theme="dark"] .reading td[data-tone]:not([data-tone=""]) p {
+  background: color-mix(in srgb, var(--fg) 32%, var(--surface));
+  color: color-mix(in srgb, var(--fg) 40%, white);
+}
+[data-theme="dark"] .added {
+  background: #193d33;
+  color: #acfed7;
+}
+[data-theme="dark"] .removed {
+  background: #522434;
+  color: #ffbfcb;
+}
+[data-theme="dark"] .finder mark {
+  color: #1f2028;
+}
+[data-theme="dark"] .toast {
+  background: #30466e;
+  color: white;
+}
+[data-theme="dark"] .veil:not(.clear) {
+  background: #0407119c;
+}
+[data-theme="dark"] .spaceBar label input:not([type="checkbox"]),
+[data-theme="dark"] .compose input.title {
+  background: transparent;
+}
+[data-theme="dark"] .login small {
+  color: #ffabb7;
+}

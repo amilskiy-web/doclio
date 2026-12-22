@@ -1,0 +1,289 @@
+/* This Source Code Form is subject to the terms of the Mozilla Public License, v. 2.0.
+If a copy of the MPL was not distributed with this file, You can obtain one at https://mozilla.org/MPL/2.0/. */
+.veil:has(.kb) {
+  justify-content: flex-end;
+  align-items: stretch;
+  padding: 0;
+}
+.dialog:has(.kb) {
+  margin: 0 0 0 auto;
+  width: min(520px, 100vw);
+  max-width: 100vw;
+  max-height: 100dvh;
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  border-radius: 18px 0 0 18px;
+  overflow: hidden;
+}
+.kb {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-height: 0;
+  flex: 1;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+.kbTools,
+.kbCompose {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+.kbTools select {
+  width: auto;
+  max-width: 47%;
+  margin-left: auto;
+}
+.kbTools button[aria-pressed="true"],
+.kbQuestion,
+.kbIntro > svg {
+  background: color-mix(in srgb, var(--blue) 10%, transparent);
+  color: var(--blue);
+}
+.kbLog {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  padding-right: 6px;
+  overscroll-behavior: contain;
+}
+.kbIntro {
+  margin: 12% auto 0;
+  max-width: 335px;
+  text-align: center;
+}
+.kbIntro > svg {
+  border-radius: 14px;
+  padding: 12px;
+  width: 56px;
+  height: 56px;
+}
+.kbIntro h3 {
+  font-size: 21px;
+  margin: 12px auto 6px;
+}
+.kb p,
+.kb small,
+.kb label {
+  color: var(--muted);
+  font-size: 13px;
+}
+.kbIntro button,
+.kbSource,
+.kbCompose,
+.kbStatus {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 12px;
+  margin: 8px 0;
+  width: 100%;
+  text-align: left;
+}
+.kbIntro button {
+  justify-content: center;
+}
+.kbQuestion {
+  white-space: pre-wrap;
+  margin: 16px 0 12px auto;
+  border-radius: 14px 14px 2px 14px;
+  padding: 10px 14px;
+  max-width: 92%;
+  width: fit-content;
+}
+.kb .aiMarkdown p {
+  color: inherit;
+  font: inherit;
+}
+.kbAnswer button {
+  display: inline;
+  color: var(--blue);
+  padding: 0 2px;
+}
+.kbSource {
+  display: block;
+  white-space: normal;
+}
+.kbSource strong {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.kbSource span {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  line-height: 1.5;
+  font-size: 13px;
+  margin-top: 6px;
+}
+.dialog .kbCompose textarea:focus {
+  outline: none;
+  box-shadow: none;
+}
+.kbCompose textarea {
+  flex: 1;
+  min-width: 0;
+  padding: 0;
+  resize: none;
+  border: none;
+  outline: none;
+  background: none;
+  box-shadow: none;
+}
+.kbCompose:focus-within {
+  border-color: var(--blue);
+}
+.kb form label input,
+.aiPanel .libraryConsent input {
+  width: auto;
+  vertical-align: middle;
+}
+.libraryConsent {
+  display: block;
+  margin-top: 16px;
+}
+.kbStatus progress {
+  width: 100%;
+  accent-color: var(--blue);
+}
+@media (max-width: 430px) {
+  .kbTools {
+    flex-wrap: wrap;
+  }
+  .kbTools select {
+    max-width: 100%;
+  }
+  .dialog:has(.kb) {
+    padding: 14px;
+  }
+  .kbTools button {
+    padding: 6px;
+  }
+}
+.calcBox,
+.kb .calcPick button {
+  border: 1px solid var(--line);
+  padding: 14px;
+  border-radius: 12px;
+  margin: 10px 0;
+}
+.calcBox strong,
+.calcGroups > div,
+.kb .calcPick button {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.calcGroups > div,
+.kb .calcPick button {
+  justify-content: space-between;
+  width: 100%;
+  text-align: left;
+  white-space: normal;
+}
+.calcBox small,
+.calcPick small {
+  display: block;
+  line-height: 1.5;
+  margin: 5px 0;
+}
+.calcNumber {
+  display: block;
+  color: var(--blue);
+  font-size: 28px;
+  padding: 4px 0;
+}
+.calcGroups {
+  max-height: 240px;
+  overflow: auto;
+}
+.calcGroups > div {
+  border-top: 1px solid var(--line);
+  padding: 5px;
+}
+.calcGroups > div b {
+  max-width: 55%;
+}
+.calcBox fieldset {
+  padding: 10px 0 0;
+  min-width: 0;
+  margin: 0;
+  border: none;
+  display: grid;
+  gap: 10px;
+}
+.calcBox label {
+  display: grid;
+  gap: 4px;
+}
+.calcBox select,
+.calcBox input {
+  width: 100%;
+  min-width: 0;
+}
+.calcRule {
+  display: grid;
+  gap: 5px;
+  grid-template-columns: 1fr 1fr;
+}
+.calcRule input {
+  grid-column: 1 / 3;
+  grid-row: 2;
+  padding-right: 36px;
+}
+.calcRule button {
+  grid-column: 2;
+  grid-row: 2;
+  justify-self: end;
+}
+.calcBox .primary {
+  justify-content: center;
+}
+.calcBox > button {
+  color: var(--blue);
+  font-size: 13px;
+}
+.kbActions,
+.kbHistory > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 6px;
+}
+.kbActions button {
+  font-size: 13px;
+}
+.kbActions button[aria-pressed="true"],
+.kbHistory button[aria-current="true"] {
+  color: var(--blue);
+}
+.kbHistory > div {
+  padding: 8px 0;
+}
+.kbHistory > div button:first-child {
+  display: grid;
+  text-align: left;
+  white-space: normal;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  flex: 1;
+  justify-content: start;
+}
+.kbStream > :last-child:is(p, h1, h2, h3, h4, h5, h6) {
+  display: inline;
+}
+.kbStream:after {
+  content: "";
+  display: inline-block;
+  background: var(--blue);
+  width: 3px;
+  height: 1em;
+  margin-left: 3px;
+  vertical-align: middle;
+}

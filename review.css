@@ -1,0 +1,162 @@
+/* This Source Code Form is subject to the terms of the Mozilla Public License, v. 2.0.
+If a copy of the MPL was not distributed with this file, You can obtain one at https://mozilla.org/MPL/2.0/. */
+.dialog:has(.review) {
+  width: min(1050px, 96vw);
+}
+.dialog:has(.finder) {
+  width: min(800px, 96vw);
+}
+.review,
+.review label {
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+}
+.review .pair,
+.criteria {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.review select,
+.review input,
+.review textarea,
+.criteria select,
+.criteria input,
+.fields label,
+.fields input {
+  width: 100%;
+  min-width: 0;
+}
+.review textarea,
+.rawMD {
+  font:
+    14px/1.65 Consolas,
+    monospace;
+  resize: vertical;
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--field, white);
+  color: inherit;
+  width: 100%;
+  tab-size: 2;
+}
+.rawMD {
+  min-height: 52vh;
+}
+.review pre.changes {
+  padding: 10px;
+  border: 1px solid var(--line);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  max-height: 44vh;
+  overflow: auto;
+  font:
+    14px/1.55 Consolas,
+    monospace;
+  background: transparent;
+  color: inherit;
+}
+.changes div {
+  padding: 3px 10px;
+}
+.changes .added {
+  background: #1ba57420;
+  border-left: 3px solid #1ba574;
+  color: inherit;
+}
+.changes .removed {
+  background: #e75b6020;
+  border-left: 3px solid #e75b60;
+  color: inherit;
+}
+.review .line,
+.editModes,
+.tagRow {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.editModes,
+.tagRow {
+  margin: 14px 0;
+}
+.editModes .syncState {
+  font-size: 12px;
+  opacity: 1;
+  color: var(--muted);
+}
+.editModes [aria-pressed="true"],
+.review [aria-pressed="true"],
+.tagRow button {
+  color: var(--blue);
+  background: color-mix(in srgb, var(--blue) 10%, transparent);
+}
+.tagRow button {
+  font-size: 12px;
+  border-radius: 18px;
+  padding: 4px 10px;
+}
+.finder .criteria label {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  border: none;
+  padding: 0;
+  font-size: 12px;
+}
+.finder .criteria {
+  margin: 12px 0;
+}
+.finder .hit small,
+.draftItem small {
+  display: block;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  line-height: 1.6;
+  color: var(--muted);
+}
+.draftItem .hit {
+  flex: 1;
+}
+.oldPage {
+  max-height: 48vh;
+  overflow: auto;
+}
+.floatFormat {
+  display: flex;
+  gap: 2px;
+  background: var(--surface, white);
+  box-shadow: 0 6px 24px #131d3530;
+  border: 1px solid var(--line);
+  padding: 4px;
+  border-radius: 10px;
+}
+.floatFormat button {
+  color: var(--muted);
+  padding: 6px;
+}
+@media (max-width: 720px) {
+  .review .pair,
+  .criteria {
+    grid-template-columns: 1fr;
+  }
+  .compose .fields {
+    flex-wrap: wrap;
+  }
+  .editModes button {
+    padding: 6px;
+    font-size: 12px;
+  }
+}
+.mdWarning {
+  border-left: 3px solid #e1a02b;
+  padding: 4px 14px;
+  background: #efad3017;
+  margin: 8px 0;
+  font-size: 13px;
+}
+.mdWarning p {
+  margin: 5px 0;
+}

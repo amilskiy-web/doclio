@@ -1,0 +1,67 @@
+/* This Source Code Form is subject to the terms of the Mozilla Public License, v. 2.0.
+If a copy of the MPL was not distributed with this file, You can obtain one at https://mozilla.org/MPL/2.0/. */
+.aiMarkdown :is(p, li) {
+  color: inherit;
+  font: inherit;
+  margin: 0.45em 0;
+}
+.aiMarkdown :is(h1, h2, h3, h4, h5, h6) {
+  font-weight: 650;
+  font-size: 1.1em;
+  margin: 1em 0 0.4em;
+}
+.aiMarkdown {
+  min-width: 0;
+  white-space: normal;
+  line-height: 1.6;
+}
+.aiMarkdown :is(ul, ol) {
+  padding-inline-start: 1.55em;
+  margin: 0.5em 0;
+}
+.aiMarkdown ul {
+  list-style: disc;
+}
+.aiMarkdown ol {
+  list-style: decimal;
+}
+.aiMarkdown blockquote {
+  margin: 1em 0;
+  border-inline-start: 3px solid var(--blue);
+  padding-inline-start: 1em;
+}
+.aiMarkdown table {
+  border-collapse: collapse;
+  display: block;
+  overflow-x: auto;
+}
+.aiMarkdown :is(td, th) {
+  border: 1px solid var(--line);
+  padding: 6px 10px;
+  text-align: left;
+}
+.aiMarkdown :is(code, th) {
+  background: color-mix(in srgb, var(--blue) 8%, transparent);
+}
+.aiMarkdown code {
+  font-family: monospace;
+  padding: 2px 4px;
+}
+.aiMarkdown pre code {
+  padding: 0;
+  background: none;
+}
+.aiMarkdown > :first-child {
+  margin-top: 0;
+}
+.aiMarkdown > :last-child {
+  margin-bottom: 0;
+}
+
+.aiMarkdown pre {
+  overflow-x: auto;
+  white-space: pre;
+  padding: 12px;
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--blue) 6%, transparent);
+}

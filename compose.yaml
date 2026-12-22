@@ -1,0 +1,43 @@
+name: doclio-community
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?set DB_PASSWORD}
+    ports: ["127.0.0.1:5487:5432"]
+    volumes: [doclio_data:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "postgres"]
+      interval: 2s
+      retries: 20
+  migrate:
+    profiles: [full]
+    build: .
+    command: ["node","migrate.mjs"]
+    environment:
+      CONTAINER: "1"
+      DB_PASSWORD: ${DB_PASSWORD}
+      DB_APP_PASSWORD: ${DB_APP_PASSWORD:-}
+    depends_on:
+      db:
+        condition: service_healthy
+  app:
+    volumes:
+      - "${DOCLIO_BACKUP_DIR:-backup_data}:/backups"
+    profiles: [full]
+    build: .
+    environment:
+      DB_APP_PASSWORD: ${DB_APP_PASSWORD:-}
+      CONTAINER: "1"
+      AI_LOCAL_URLS: ${AI_LOCAL_URLS:-}
+      AI_CLOUD_URLS: ${AI_CLOUD_URLS:-}
+      AI_KEYS: ${AI_KEYS:-}
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+      db:
+        condition: service_healthy
+    ports: ["127.0.0.1:4176:4176"]
+volumes:
+  backup_data: {}
+  doclio_data:

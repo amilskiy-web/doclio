@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="512" height="512" role="img" aria-label="Doclio">
+  <path fill="#F4BC00" d="M7.5 48A5.5 5.5 0 0 1 2 42.5v-32A5.5 5.5 0 0 1 7.5 5H32q1.5 0 2.5 1l5 5h-27a5 5 0 0 0-5 5Z"/>
+  <path fill="#00AD50" d="M14 54.5A5.5 5.5 0 0 1 8.5 49V17.5A5.5 5.5 0 0 1 14 12h27q1.5 0 2.5 1l6 6Q46 18 42 18H19a5 5 0 0 0-5 5Z"/>
+  <path fill="#0033DB" fill-rule="evenodd" d="M17.5 19H42a20 20 0 0 1 0 40H17.5A2.5 2.5 0 0 1 15 56.5v-35a2.5 2.5 0 0 1 2.5-2.5ZM28 30v18h9a9 9 0 0 0 0-18Z"/>
+</svg>

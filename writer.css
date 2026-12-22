@@ -1,0 +1,124 @@
+/* This Source Code Form is subject to the terms of the Mozilla Public License, v. 2.0.
+If a copy of the MPL was not distributed with this file, You can obtain one at https://mozilla.org/MPL/2.0/. */
+.shell .writerLaunch {
+  color: var(--blue);
+  background: color-mix(in srgb, #8265fc 10%, transparent);
+  font-weight: 560;
+  gap: 7px;
+}
+.shell .writerLaunch:hover {
+  background: color-mix(in srgb, #8265fc 18%, transparent);
+}
+.writerLaunch svg {
+  width: 17px;
+  height: 17px;
+}
+.dialog:has(.writer) {
+  width: min(760px, 96vw);
+  max-height: 92dvh;
+}
+.writer {
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+.writerModes {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+.writerModes button,
+.writerSource {
+  padding: 11px 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  text-align: left;
+  white-space: normal;
+}
+.writerModes button[aria-pressed="true"] {
+  border-color: var(--blue);
+  color: var(--blue);
+  background: color-mix(in srgb, var(--blue) 7%, transparent);
+}
+.writerSource,
+.writerButtons {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.writerButtons button {
+  font-size: 13px;
+}
+.writerButtons svg,
+.writerModes svg {
+  width: 17px;
+  height: 17px;
+  flex: none;
+}
+.writer p,
+.writer small {
+  color: var(--muted);
+  font-size: 13px;
+}
+.writer [role="alert"] {
+  color: var(--text, #9b3a21);
+  padding: 10px;
+  background: color-mix(in srgb, #ec9220 11%, transparent);
+  border-radius: 8px;
+}
+.writer label {
+  display: grid;
+  gap: 6px;
+}
+.writer textarea {
+  resize: vertical;
+  min-height: 95px;
+  width: 100%;
+}
+.writer details {
+  margin: 15px 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+.writer summary {
+  cursor: pointer;
+}
+.writer .aiMarkdown,
+.writer pre {
+  font: inherit;
+  white-space: pre-wrap;
+  max-height: 32vh;
+  overflow: auto;
+  padding: 14px;
+  background: var(--field, #f5f7fb);
+  color: inherit;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+.writer .aiMarkdown {
+  white-space: normal;
+  line-height: 1.6;
+}
+.writer h3 {
+  margin: 18px 0 6px;
+  font-size: 16px;
+}
+@media (max-width: 520px) {
+  .writerModes button {
+    padding: 9px 6px;
+    font-size: 12px;
+    gap: 5px;
+  }
+  .writerButtons button {
+    justify-content: center;
+    flex: 1 1 150px;
+  }
+  .dialog:has(.writer) {
+    padding: 14px;
+  }
+  .writerModes {
+    gap: 5px;
+  }
+}

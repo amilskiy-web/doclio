@@ -1,0 +1,320 @@
+/* This Source Code Form is subject to the terms of the Mozilla Public License, v. 2.0.
+If a copy of the MPL was not distributed with this file, You can obtain one at https://mozilla.org/MPL/2.0/. */
+.grid,
+.twins {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(235px, 100%), 1fr));
+  gap: 16px;
+}
+.twins {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+  margin-top: 14px;
+}
+.tile,
+.panel {
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: white;
+  box-shadow: 0 3px 9px #32436906;
+}
+.tile {
+  padding: 18px;
+  transition:
+    border-color 0.16s,
+    box-shadow 0.16s;
+}
+.tile:hover,
+.tile.chosen {
+  border-color: #b9cffd;
+  box-shadow: 0 4px 18px #223f8d0d;
+}
+.tile i,
+.symbols i {
+  width: 39px;
+  height: 39px;
+  border-radius: 10px;
+}
+.tile i svg,
+.symbols svg {
+  width: 21px;
+  height: 21px;
+}
+.tiletitle {
+  font-weight: 650;
+  font-size: 17px;
+  margin: 16px 0 7px;
+  color: #1b2740;
+  width: 100%;
+  padding: 4px 0;
+  white-space: normal;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+.tiletitle svg {
+  opacity: 0.4;
+}
+.tile .line:last-child button {
+  padding: 5px;
+  font-size: 12px;
+  color: var(--blue);
+}
+.tile .line:first-child button {
+  color: #8291ac;
+}
+.home .line h2 {
+  margin: 22px 0;
+}
+.home > .line button {
+  font-size: 13px;
+  color: var(--blue);
+}
+.home h2,
+.toc h3 {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 19px;
+}
+.twins h2 svg {
+  width: 19px;
+  color: var(--blue);
+}
+.twins section + section h2 svg {
+  color: #d99400;
+}
+.panel {
+  padding: 8px;
+  min-height: 114px;
+  display: flex;
+  flex-direction: column;
+}
+.home > .panel {
+  margin-top: 16px;
+  padding: 8px 18px;
+}
+.entry {
+  text-align: left;
+  padding: 13px 10px;
+  gap: 12px;
+}
+.entry > svg {
+  color: #6980ad;
+}
+.entry span {
+  flex: 1;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.entry small {
+  font-size: 12px;
+  margin-top: 4px;
+}
+.zero {
+  color: var(--muted);
+  line-height: 1.65;
+  margin: auto 16px;
+}
+.tree .project {
+  min-width: 0;
+}
+.tree section > .line button[title] {
+  padding: 5px;
+}
+.landing {
+  outline: 2px dashed var(--blue);
+  outline-offset: -2px;
+  background: #edf4ff;
+  border-radius: 12px;
+}
+.prefs input {
+  display: block;
+  margin: 8px 0;
+  width: 100%;
+}
+.symbols {
+  display: flex;
+  flex-wrap: wrap;
+  margin: 15px 0 24px;
+  gap: 6px;
+}
+.symbols button {
+  padding: 4px;
+}
+.picked {
+  border-color: var(--blue);
+  background: #eaf0ff;
+}
+.person {
+  padding: 10px 0;
+  border-top: 1px solid var(--line);
+}
+.prefs > .primary {
+  margin: 20px 0 0 auto;
+}
+.shell {
+  --tocw: 300px;
+  --tocleft: calc(var(--rail) + var(--tree));
+  transition: padding-left 0.22s ease;
+}
+.shell.hidden {
+  --tocleft: var(--rail);
+}
+.shell.expanded {
+  --tocleft: 0px;
+}
+@media (min-width: 1250px) {
+  body.tocOpen .shell {
+    padding-left: calc(var(--tocleft) + var(--tocw));
+  }
+}
+.tocDock {
+  position: fixed;
+  top: var(--bar);
+  left: var(--tocleft);
+  bottom: 0;
+  width: var(--tocw);
+  max-width: 88vw;
+  z-index: 5;
+  overflow: hidden;
+  pointer-events: none;
+  transition: left 0.22s ease;
+}
+.tocDock:has(.toc.open) {
+  border-right: 1px solid var(--line);
+  box-shadow: 10px 0 34px #131d3517;
+}
+.toc {
+  width: 100%;
+  height: 100%;
+  padding: 10px 10px 40px;
+  background: var(--surface, white);
+  overflow-y: auto;
+  transform: translateX(-102%);
+  transition: transform 0.22s ease;
+}
+.toc.open {
+  transform: translateX(0);
+  pointer-events: auto;
+}
+.toc h3 {
+  position: sticky;
+  top: -10px;
+  font-size: 14px;
+  margin: 0 0 8px;
+  padding: 12px 12px;
+  background: var(--surface, white);
+  border-bottom: 1px solid var(--line);
+  color: var(--muted);
+}
+.toc h3 svg {
+  width: 17px;
+  color: var(--blue);
+}
+.tocClose {
+  margin-left: auto;
+  padding: 4px;
+  color: var(--muted);
+  border-radius: 7px;
+}
+.tocClose:hover {
+  color: var(--blue);
+  background: color-mix(in srgb, var(--blue) 10%, transparent);
+}
+.tocClose svg {
+  width: 16px;
+}
+.toc > button {
+  width: 100%;
+  font-size: 13px;
+  line-height: 1.45;
+  padding-top: 7px;
+  padding-bottom: 7px;
+  padding-right: 10px;
+  border-radius: 8px;
+  white-space: normal;
+  text-align: left;
+  overflow-wrap: anywhere;
+  color: var(--muted);
+}
+.toc > button:hover {
+  color: var(--blue);
+  background: color-mix(in srgb, var(--blue) 7%, transparent);
+}
+.toc > button.active {
+  color: var(--blue);
+  font-weight: 600;
+  background: color-mix(in srgb, var(--blue) 11%, transparent);
+}
+.tocToggle {
+  position: fixed;
+  left: var(--tocleft);
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 6;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 9px;
+  padding: 13px 7px;
+  color: var(--blue);
+  background: var(--surface, white);
+  border: 1px solid var(--line);
+  border-left: none;
+  border-radius: 0 11px 11px 0;
+  box-shadow: 4px 3px 14px #131d3518;
+  transition: left 0.22s ease;
+}
+.tocToggle.open {
+  left: calc(var(--tocleft) + var(--tocw));
+}
+.tocToggle:hover {
+  background: color-mix(in srgb, var(--blue) 8%, var(--surface, white));
+}
+.tocToggle svg {
+  width: 18px;
+}
+.tocToggle span {
+  writing-mode: vertical-rl;
+  font-size: 12px;
+  letter-spacing: 0.4px;
+}
+@media (max-width: 900px) {
+  .shell,
+  .shell.hidden,
+  .shell.expanded {
+    --tocleft: 0px;
+  }
+  .shell:not(.hidden) .tocToggle {
+    display: none;
+  }
+}
+.tiptap :is(h1, h2, h3, h4, h5, h6) {
+  scroll-margin-top: 90px;
+}
+.toast {
+  z-index: 50;
+}
+@media (max-width: 680px) {
+  .shell {
+    --tocw: 280px;
+  }
+  .tocToggle span {
+    display: none;
+  }
+  .tocToggle {
+    padding: 11px 8px;
+  }
+}
+@media (max-width: 760px) {
+  .twins {
+    grid-template-columns: 1fr;
+  }
+  .home h2 {
+    font-size: 16px;
+  }
+  .home > .line button {
+    padding: 3px;
+    font-size: 12px;
+  }
+}

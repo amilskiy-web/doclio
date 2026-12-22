@@ -1,0 +1,15 @@
+.env
+dist/
+node_modules/
+work/
+
+.env.*
+tls/
+*.pem
+backups/
+__pycache__/
+*.dump.sha256
+*.dump.partial
+*.dump
+*.key
+

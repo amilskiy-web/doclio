@@ -1,0 +1,134 @@
+/* This Source Code Form is subject to the terms of the Mozilla Public License, v. 2.0.
+If a copy of the MPL was not distributed with this file, You can obtain one at https://mozilla.org/MPL/2.0/. */
+.dialog:has(.maintenance) {
+  width: min(720px, 96vw);
+  max-height: 92dvh;
+  overflow: auto;
+}
+.dialog:has(.maintenance) > .line h2 {
+  font-size: 19px;
+  line-height: 1.25;
+  white-space: normal;
+}
+.maintenance,
+.maintenance fieldset,
+.maintenance label {
+  display: grid;
+  gap: 14px;
+  min-width: 0;
+}
+.maintenance fieldset {
+  padding: 0;
+  border: 0;
+  margin: 0;
+}
+.maintenance label {
+  gap: 6px;
+  font-weight: 550;
+  font-size: 14px;
+}
+.maintenance :is(input, select) {
+  min-width: 0;
+  width: 100%;
+  font-weight: 400;
+}
+.maintenance small {
+  display: block;
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.maintenance svg {
+  width: 17px;
+  height: 17px;
+  flex: none;
+}
+.bkStats,
+.bkFields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+  gap: 10px;
+}
+.bkStats > div {
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 13px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.45;
+}
+.bkStats svg {
+  display: inline-block;
+  vertical-align: middle;
+  margin-right: 6px;
+  color: var(--blue);
+}
+.bkStats strong {
+  display: block;
+  font-size: 17px;
+  margin-top: 7px;
+  color: var(--text);
+}
+.bkRow,
+.bkTabs,
+.maintenance p {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.bkRow {
+  justify-content: space-between;
+}
+.bkRow > small {
+  flex: 1;
+  min-width: 150px;
+}
+.bkTabs {
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 6px;
+}
+.bkTabs [aria-pressed="true"],
+.maintenance .bkCheck,
+.maintenance p[role="status"] {
+  color: var(--blue);
+  background: color-mix(in srgb, var(--blue) 9%, transparent);
+}
+.maintenance p,
+.backupAlert {
+  margin: 0;
+  padding: 11px;
+  border-radius: 10px;
+  font-size: 13px;
+  line-height: 1.5;
+}
+.maintenance p[role="alert"],
+.dialog .backupAlert {
+  background: color-mix(in srgb, #ee7133 15%, transparent);
+  white-space: normal;
+}
+.bkHistory > div {
+  border-bottom: 1px solid var(--line);
+  padding: 13px 0;
+  display: grid;
+  gap: 5px;
+}
+@media (max-width: 520px) {
+  .bkStats > div:last-child {
+    grid-column: 1/-1;
+  }
+  .bkStats {
+    grid-template-columns: 1fr 1fr;
+  }
+  .bkRow .primary {
+    width: 100%;
+    justify-content: center;
+  }
+  .bkStats > div {
+    padding: 9px;
+  }
+  .dialog:has(.maintenance) > .line h2 {
+    font-size: 16px;
+  }
+}

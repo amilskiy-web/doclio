@@ -1,0 +1,96 @@
+/* This Source Code Form is subject to the terms of the Mozilla Public License, v. 2.0.
+If a copy of the MPL was not distributed with this file, You can obtain one at https://mozilla.org/MPL/2.0/. */
+.dialog:has(.aiPanel) {
+  width: min(850px, 96vw);
+}
+.aiPanel fieldset {
+  border: none;
+  padding: 0;
+  margin: 0;
+  min-width: 0;
+}
+.aiPanel p,
+.aiPanel small {
+  color: var(--muted);
+  overflow-wrap: anywhere;
+  line-height: 1.5;
+}
+.aiModes,
+.aiActions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.aiModes button {
+  flex: 1;
+  justify-content: center;
+}
+.aiPanel button:not(.primary) {
+  border: 1px solid var(--line);
+  padding: 7px 10px;
+  border-radius: 8px;
+}
+.aiModes button[aria-pressed="true"] {
+  color: var(--blue);
+  border-color: currentColor;
+  background: color-mix(in srgb, currentColor 8%, transparent);
+}
+.aiCard {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 14px;
+  margin: 10px 0;
+}
+.aiGrid {
+  display: grid;
+  grid-template-columns: 1fr 2fr 100px;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+.aiGrid label {
+  min-width: 0;
+  display: grid;
+  gap: 5px;
+  font-size: 13px;
+}
+.aiPanel :is(select, input:not([type="checkbox"])) {
+  min-width: 0;
+  width: 100%;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  padding: 8px;
+}
+.aiActions input[type="checkbox"] {
+  width: auto;
+  vertical-align: middle;
+}
+.aiActions small,
+.aiActions span {
+  flex: 1;
+}
+.aiTask {
+  padding: 10px 0;
+  border-top: 1px solid var(--line);
+}
+.aiTask strong {
+  width: 145px;
+  font-size: 13px;
+}
+.aiTask :is(select, input) {
+  flex: 1 1 130px;
+}
+.aiPanel > .aiActions {
+  margin-top: 16px;
+}
+@media (max-width: 620px) {
+  .aiGrid {
+    grid-template-columns: 1fr;
+  }
+  .aiTask strong {
+    width: 100%;
+  }
+  .aiModes button {
+    flex-basis: 100%;
+  }
+}

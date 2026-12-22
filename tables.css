@@ -1,0 +1,146 @@
+/* This Source Code Form is subject to the terms of the Mozilla Public License, v. 2.0.
+If a copy of the MPL was not distributed with this file, You can obtain one at https://mozilla.org/MPL/2.0/. */
+.reading .sheet {
+  border: 1px solid #dde3ed;
+  border-radius: 12px;
+  margin: 16px 0 24px;
+  overflow: hidden;
+  min-width: 0;
+}
+.reading .sheet .tableWrapper {
+  max-height: 60vh;
+  margin: 0;
+  border: none;
+  border-radius: 0;
+  border-top: 1px solid #e2e7ef;
+  overflow: auto;
+}
+.reading .sheet .tableWrapper table {
+  min-width: 0;
+  max-width: none;
+}
+.reading .sheet th {
+  white-space: normal;
+  min-width: 92px;
+  padding-right: 39px;
+}
+.reading .sheet th,
+.writing .tableWrapper th {
+  background-clip: padding-box;
+}
+.reading .sheet .pinned th,
+.writing .tableWrapper th {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  box-shadow: 0 1px #d3dce9;
+}
+.reading .sheet th[aria-sort="ascending"],
+.reading .sheet th[aria-sort="descending"] {
+  color: #174cdb;
+  background: #eaf1ff;
+}
+.reading .sheet th[aria-sort="ascending"]:after,
+.reading .sheet th[aria-sort="descending"]:after {
+  content: "↑";
+  clip-path: none;
+  background: transparent;
+  top: 50%;
+  transform: translateY(-50%);
+  height: auto;
+  font-size: 17px;
+  opacity: 1;
+}
+.reading .sheet th[aria-sort="descending"]:after {
+  content: "↓";
+}
+.sheet .grip {
+  position: absolute;
+  right: 0;
+  top: 0;
+  width: 10px;
+  height: 100%;
+  z-index: 3;
+  touch-action: none;
+  cursor: col-resize;
+  user-select: none;
+}
+.sheet .grip:before {
+  position: absolute;
+  content: "";
+  width: 2px;
+  right: 1px;
+  top: 25%;
+  height: 50%;
+  background: #c5cfe0;
+  border-radius: 1px;
+}
+.sheet .grip:hover:before,
+.sheet .grip.dragging:before {
+  background: var(--blue);
+  height: 100%;
+  top: 0;
+}
+.sheetTools {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-wrap: wrap;
+  padding: 7px 9px;
+}
+.sheetTools span {
+  flex: 1;
+}
+.sheetTools button {
+  font-size: 12px;
+  padding: 6px 8px;
+  gap: 6px;
+}
+.sheetTools button svg {
+  width: 15px;
+  height: 15px;
+}
+.sheetTools button.export {
+  color: #137853;
+  background: #e6f7ef;
+}
+.sheetTools button.export:hover {
+  background: #d2f2e3;
+}
+.sortOptions {
+  display: grid;
+  gap: 2px;
+  border-bottom: 1px solid #e2e7ef;
+  padding-bottom: 8px;
+}
+.filter.popup {
+  max-height: calc(100dvh - 16px);
+  overflow: auto;
+  grid-template-columns: minmax(0, 1fr);
+}
+.filter b {
+  overflow-wrap: anywhere;
+}
+.filter .values {
+  min-height: 50px;
+  overflow-wrap: anywhere;
+}
+.writing .tableWrapper {
+  max-height: 60vh;
+}
+.writing .tableWrapper table {
+  table-layout: fixed;
+}
+.writing .column-resize-handle {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  right: 0;
+  width: 3px;
+  background: #4781f0;
+  pointer-events: none;
+}
+.writing .resize-cursor,
+.writing .resize-cursor * {
+  cursor: col-resize;
+}

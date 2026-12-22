@@ -1,0 +1,17 @@
+*
+!package.json
+!package-lock.json
+!*.jsx
+!*.mjs
+!*.css
+!index.html
+!public/
+!public/**
+!sample.md
+stage.mjs
+!nginx-corp.conf
+
+!edition/
+!edition/**
+!LICENSE
+!THIRD_PARTY_NOTICES.txt

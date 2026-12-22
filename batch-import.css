@@ -1,0 +1,99 @@
+/* This Source Code Form is subject to the terms of the Mozilla Public License, v. 2.0.
+If a copy of the MPL was not distributed with this file, You can obtain one at https://mozilla.org/MPL/2.0/. */
+.dialog:has(.batchImport) {
+  width: min(730px, 95vw);
+}
+.batchImport {
+  overflow-wrap: anywhere;
+}
+.batchImport p,
+.batchRow small {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.5;
+}
+.batchSummary {
+  font-weight: 550;
+  margin: 16px 0 10px;
+  font-size: 13px;
+}
+.batchImport progress {
+  width: 100%;
+  accent-color: var(--blue);
+}
+.batchRows {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  overflow: auto;
+  max-height: 45dvh;
+}
+.batchRow {
+  display: grid;
+  grid-template-columns: auto auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px;
+  padding: 12px;
+}
+.batchRow + .batchRow {
+  border-top: 1px solid var(--line);
+}
+.batchRow strong,
+.batchRow small {
+  display: block;
+}
+.batchRow strong {
+  font-weight: 550;
+}
+.batchRow input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--blue);
+}
+.batchRow > button,
+.batchRow > svg {
+  color: var(--blue);
+  font-size: 13px;
+}
+.batchRow[data-state="error"] > svg,
+.batchImport [role="alert"] {
+  color: var(--danger, #c34948);
+}
+.batchRow[data-state="done"] > svg {
+  color: #1caa81;
+}
+.batchRow summary {
+  font-size: 13px;
+  color: var(--blue);
+  cursor: pointer;
+}
+.batchFooter {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  margin-top: 16px;
+}
+.batchFooter button:first-child:nth-last-child(3) {
+  margin-right: auto;
+}
+@media (max-width: 540px) {
+  .batchRow {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    padding: 9px;
+    gap: 6px;
+  }
+  .batchRow > svg {
+    display: none;
+  }
+  .batchRow > button,
+  .batchRow > small {
+    max-width: 105px;
+    white-space: normal;
+    padding: 5px;
+  }
+  .batchFooter button {
+    font-size: 13px;
+    padding: 7px;
+  }
+}

@@ -1,0 +1,16 @@
+name: Feature request / Предложение
+description: Suggest a workflow improvement / Предложите улучшение
+body:
+  - type: markdown
+    attributes:
+      value: "Public issue. Use Security → Advisories for vulnerabilities. Не добавляйте секреты и рабочие данные."
+  - type: textarea
+    attributes:
+      label: "What are you trying to do? / Какую задачу решаете?"
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: "Proposed behavior / Как это должно работать"
+    validations:
+      required: true

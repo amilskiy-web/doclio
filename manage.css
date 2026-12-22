@@ -1,0 +1,112 @@
+/* This Source Code Form is subject to the terms of the Mozilla Public License, v. 2.0.
+If a copy of the MPL was not distributed with this file, You can obtain one at https://mozilla.org/MPL/2.0/. */
+.agentScopes {
+  overflow-y: auto;
+  max-height: 34vh;
+}
+.editBox .agentScopes label {
+  display: grid;
+  grid-template-columns: minmax(0,1fr) minmax(155px,46%);
+  align-items: center;
+  gap: 10px;
+  padding: 6px 0;
+  border-bottom: 1px solid var(--line);
+  overflow-wrap: anywhere;
+}
+.agentScopes select { min-width: 0; width: 100%; }
+.management .agentToken { flex-wrap: wrap; }
+.agentToken span { flex: 1 1 180px; overflow-wrap: anywhere; }
+.agentToken small { display: block; }
+@media (max-width: 520px) {
+  .editBox .agentScopes label {grid-template-columns: minmax(0,1fr);gap:4px}
+}
+.passForm,
+.management,
+.editBox {
+  display: grid;
+  gap: 14px;
+  min-width: 0;
+}
+.passForm label,
+.editBox label {
+  display: grid;
+  gap: 6px;
+  font-size: 13px;
+}
+.passForm input,
+.passForm select,
+.editBox input:not([type="checkbox"]),
+.peopleSearch {
+  width: 100%;
+  min-width: 0;
+}
+.exitPassword {
+  position: fixed;
+  top: 18px;
+  right: 20px;
+}
+.dialog:has(.management) {
+  width: min(710px, 95vw);
+}
+.management .tabs {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 8px;
+}
+.management .line,
+.passForm .line {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.management .member,
+.logEntry {
+  border-bottom: 1px solid var(--line);
+  padding: 10px 0;
+  overflow-wrap: anywhere;
+}
+.management summary {
+  cursor: pointer;
+}
+.editBox {
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  margin: 8px 0;
+}
+.management small,
+.logEntry small {
+  display: block;
+  color: var(--muted);
+}
+.management [aria-pressed="true"] {
+  color: var(--blue);
+  background: color-mix(in srgb, var(--blue) 9%, transparent);
+}
+.folderActions {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.nested .nested {
+  margin-left: 12px;
+  border-left: 1px solid var(--line);
+}
+.branchFolder .folderTitle {
+  min-width: 0;
+  flex: 1;
+}
+.branchFolder .folderTitle span {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.branchFolder.landing {
+  outline: 1px dashed var(--blue);
+}
+.prefs .peopleSearch {
+  margin: 8px 0;
+}

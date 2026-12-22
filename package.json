@@ -1,0 +1,62 @@
+{
+  "name": "doclio-community",
+  "version": "1.0.0-alpha.1",
+  "description": "Doclio Community · база знаний с документами Markdown",
+  "scripts": {
+    "build": "vite build",
+    "migrate": "node --env-file=.env migrate.mjs --local",
+    "start": "node --env-file=.env server.mjs",
+    "test": "node --env-file=.env tests/run.mjs"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "MPL-2.0",
+  "type": "commonjs",
+  "dependencies": {
+    "@floating-ui/dom": "^1.8.0",
+    "@fontsource-variable/inter": "^5.3.2",
+    "@modelcontextprotocol/sdk": "^1.32.3",
+    "@tiptap/core": "^3.35.2",
+    "@tiptap/extension-image": "^3.35.2",
+    "@tiptap/extension-table": "^3.35.2",
+    "@tiptap/extension-task-item": "^3.35.2",
+    "@tiptap/extension-task-list": "^3.35.2",
+    "@tiptap/markdown": "^3.35.2",
+    "@tiptap/pm": "^3.35.2",
+    "@tiptap/react": "^3.35.2",
+    "@tiptap/starter-kit": "^3.35.2",
+    "diff": "^9.0.0",
+    "dompurify": "^3.5.1",
+    "exceljs": "^4.4.0",
+    "express": "^5.3.0",
+    "lucide-react": "^1.93.0",
+    "mammoth": "^1.13.1",
+    "marked": "^18.4.2",
+    "mermaid": "^13.0.0",
+    "papaparse": "^5.7.2",
+    "pg": "^8.23.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "turndown": "^7.2.5",
+    "turndown-plugin-gfm": "^1.0.2",
+    "word-extractor": "^1.0.4",
+    "yauzl": "^3.4.0",
+    "zod": "^4.6.7"
+  },
+  "overrides": {
+    "exceljs": {
+      "unzipper": "0.12.5",
+      "uuid": "11.1.1",
+      "archiver-utils": {
+        "glob": "^14.0.6"
+      }
+    }
+  },
+  "devDependencies": {
+    "jszip": "^3.10.2",
+    "playwright": "^1.66.0",
+    "prettier": "^3.10.3",
+    "vite": "^8.4.4"
+  },
+  "private": true
+}

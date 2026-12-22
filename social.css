@@ -1,0 +1,123 @@
+/* This Source Code Form is subject to the terms of the Mozilla Public License, v. 2.0.
+If a copy of the MPL was not distributed with this file, You can obtain one at https://mozilla.org/MPL/2.0/. */
+.newsBell {
+  position: relative;
+  flex-shrink: 0;
+}
+.newsBell b {
+  position: absolute;
+  right: -4px;
+  top: -4px;
+  color: white;
+  background: #ca394d;
+  padding: 2px 5px;
+  min-width: 17px;
+  border-radius: 15px;
+  font-size: 10px;
+}
+.social {
+  display: grid;
+  gap: 14px;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+  grid-template-columns: minmax(0, 1fr);
+}
+.social small {
+  color: var(--muted);
+  display: block;
+  font-size: 12px;
+  margin-top: 3px;
+}
+.social .line,
+.document .meta {
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.social .line > span,
+.alertRow span {
+  flex: 1;
+  min-width: 0;
+}
+.social button.alertRow {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  flex: 1;
+  width: 100%;
+  padding: 13px 10px;
+  text-align: left;
+  white-space: normal;
+  height: auto;
+  border-radius: 10px;
+}
+.social .alertRow:hover,
+.social [aria-pressed="true"],
+.social .fresh,
+.social .target,
+.talk:hover {
+  background: color-mix(in srgb, var(--blue) 9%, transparent);
+  color: var(--blue);
+}
+.social .fresh {
+  border-left: 3px solid var(--blue);
+}
+.threads {
+  max-height: 42vh;
+  overflow: auto;
+}
+.threads section {
+  border-top: 1px solid var(--line);
+  padding: 12px;
+  border-radius: 8px;
+}
+.message p {
+  margin: 7px 0;
+  white-space: pre-wrap;
+  line-height: 1.55;
+}
+.replies {
+  margin: 8px 0 8px 14px;
+  padding-left: 16px;
+  border-left: 2px solid var(--line);
+}
+.social blockquote {
+  border-left: 3px solid var(--blue);
+  padding: 8px 12px;
+  margin: 8px 0;
+  color: var(--muted);
+  background: color-mix(in srgb, var(--blue) 5%, transparent);
+}
+.social textarea {
+  resize: vertical;
+  color: inherit;
+  background: var(--field, white);
+  width: 100%;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  font: inherit;
+  margin-bottom: 8px;
+}
+.social form {
+  border-top: 1px solid var(--line);
+  padding-top: 12px;
+}
+.social input {
+  min-width: 0;
+  flex: 1;
+}
+.document .meta .talk {
+  color: var(--blue);
+  font-size: 13px;
+}
+@media (max-width: 720px) {
+  .topbar .newsBell {
+    padding: 4px;
+  }
+  .social form.line input {
+    flex-basis: 100%;
+  }
+  .threads {
+    max-height: 34vh;
+  }
+}

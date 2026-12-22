@@ -2,9 +2,11 @@
 
 # Doclio Community
 
-**A self-hosted knowledge base for people and AI coding agents.**
+**Keep your team in control of AI-assisted development.**
 
-Keep runbooks, architecture notes and service inventories in Markdown. Give Codex access to the spaces it needs. When the code changes, your agent can propose a documentation update and a person decides what to publish.
+An agent can change the code in minutes. If the reason for a change stays in one developer’s chat, the next person may undo a deliberate decision.
+
+Doclio is an open-source knowledge base you host on your own server. Keep architecture decisions, runbooks and service inventories in Markdown. Developers and coding agents can consult the same published documents, and people decide which updates to publish.
 
 **English** · [Русский](README.ru.md) · [Connect Codex](CODEX.md) · [REST & MCP reference (RU)](API.md) · [MPL-2.0](LICENSE)
 
@@ -12,7 +14,15 @@ Keep runbooks, architecture notes and service inventories in Markdown. Give Code
 
 *Community preview with sample data. The interface and built-in help are available in English and Russian.*
 
-## Try a change from code to docs
+## Keep the reasoning behind a change
+
+Before editing code, ask the agent to read the relevant decisions through MCP and cite the pages it used. After the change, ask it to draft a note explaining what changed, why and which constraints still apply. Check the draft against the code and test results before publishing it for the next developer or agent.
+
+For example, “Disable retries” leaves a future maintainer guessing. “Do not retry payment requests until the provider supports idempotency keys. A second request could charge the customer twice” explains both the risk and when to revisit the decision.
+
+Doclio keeps that reasoning available across sessions. Use Git, code review and tests to verify the implementation. You can also use the knowledge base without an AI model.
+
+## Try a documentation update after a release
 
 Suppose you just shipped a new version of `billing-core`. Who owns the production service, and which page needs updating?
 

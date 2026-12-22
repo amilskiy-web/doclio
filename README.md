@@ -8,7 +8,7 @@ An agent can change the code in minutes. If the reason for a change stays in one
 
 Doclio is an open-source knowledge base you host on your own server. Keep architecture decisions, runbooks and service inventories in Markdown. Developers and coding agents can consult the same published documents, and people decide which updates to publish.
 
-**English** · [Русский](README.ru.md) · [Connect Codex](CODEX.md) · [REST & MCP reference (RU)](API.md) · [MPL-2.0](LICENSE)
+**English** · [Русский](README.ru.md) · [Roadmap](ROADMAP.md) · [Connect Codex](CODEX.md) · [REST & MCP reference (RU)](API.md) · [MPL-2.0](LICENSE)
 
 ![Doclio in dark mode with a service inventory, a pinned header, filters and XLSX export](media/service-catalog-en.png)
 
